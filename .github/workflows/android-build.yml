@@ -29,7 +29,7 @@ jobs:
       - name: Extract project ZIP
         run: |
           mkdir -p extracted
-          unzip -q THE_NEWS_WAVES_FINAL.zip -d extracted
+          unzip -q THE_NEWS_WAVES_LIVEKIT_API_FIX.zip -d extracted
 
       - name: Add JitPack repository
         run: |
