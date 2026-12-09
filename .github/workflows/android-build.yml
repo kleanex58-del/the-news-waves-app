@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'android-build.yml'
       - '.github/workflows/**'
 
 jobs:
@@ -31,6 +30,24 @@ jobs:
         run: |
           mkdir -p extracted
           unzip -q THE_NEWS_WAVES_FINAL.zip -d extracted
+
+      - name: Add JitPack repository
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("extracted/TheNewsWaves/settings.gradle.kts")
+          s = p.read_text()
+          if "https://jitpack.io" not in s:
+              needle = "        mavenCentral()"
+              if needle not in s:
+                  raise SystemExit("Could not find Maven Central repository")
+              s = s.replace(
+                  needle,
+                  needle + '\n        maven { url = uri("https://jitpack.io") }',
+                  1
+              )
+              p.write_text(s)
+          PY
 
       - name: Build Android Debug APK
         working-directory: extracted/TheNewsWaves
